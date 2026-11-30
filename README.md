@@ -127,6 +127,8 @@ The November 19 48-hour live build validated 45 channels and 4,120 programmes. S
 
 On 2026-11-28, the six confirmed-live gaps are ムビドラTV (`rch_34`), 麻雀 (`rch_74`), パチンコ・パチスロ (`rch_35`), ワンニャンチャンネル (`rch_86`), エンタメ～テレDEEP (`rch_37`), and 囲碁・将棋ライト (R) (`rch_100`). Rakuten's official dated grid for November 27–December 1 omits all six exact IDs. It lists same-title channels under IDs 138, 139, 134, 137, 130, and 133, respectively, but each uses a different stream URL from the confirmed-live playlist. The four enabled historical mappings remain enabled for automatic recovery; `rch_100` remains disabled, and `rch_37` remains unmapped. No replacement mapping was made by title alone. Fast TV's current `kids` guide also contains adjacent entries with one-second overlaps; the adapter trims only that shared second while rejecting larger conflicts. The 48-hour live build validated 43 channels and 4,043 programmes.
 
+On 2026-11-30, the same six confirmed-live gaps were checked against Rakuten's official dated grid for November 29–December 4. None of their exact IDs appeared. The same-title records remain IDs 138, 139, 134, 137, 130, and 133, each with a manifest URL different from the corresponding confirmed-live stream. No source evidence ties those programmes to the live streams, so no mapping was added or reassigned. The four enabled historical mappings remain available for automatic recovery; `rch_100` remains disabled and `rch_37` remains unmapped. The 48-hour live-playlist build validated 43 channels and 3,995 programmes; these six remain without current schedule coverage.
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.
