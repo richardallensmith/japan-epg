@@ -129,6 +129,8 @@ On 2026-11-28, the six confirmed-live gaps are ムビドラTV (`rch_34`), 麻雀
 
 On 2026-11-30, the same six confirmed-live gaps were checked against Rakuten's official dated grid for November 29–December 4. None of their exact IDs appeared. The same-title records remain IDs 138, 139, 134, 137, 130, and 133, each with a manifest URL different from the corresponding confirmed-live stream. No source evidence ties those programmes to the live streams, so no mapping was added or reassigned. The four enabled historical mappings remain available for automatic recovery; `rch_100` remains disabled and `rch_37` remains unmapped. The 48-hour live-playlist build validated 43 channels and 3,995 programmes; these six remain without current schedule coverage.
 
+On 2026-12-01, the same six confirmed-live R Channel feeds were checked against Rakuten’s official dated grid for November 30–December 5. The exact IDs `rch_34`, `rch_74`, `rch_35`, `rch_86`, `rch_37`, and `rch_100` were absent on every checked date. Same-title records under IDs 138, 139, 134, 137, 130, and 133 respectively still use different manifest URLs, so their programmes cannot be assigned to the confirmed-live streams. The four enabled historical mappings remain available for exact-ID recovery; `rch_100` remains disabled and `rch_37` unmapped. The 48-hour live-playlist build validated 43 channels and 3,972 programmes. These six remain without current schedule coverage.
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.
