@@ -102,17 +102,28 @@ class RChannelTests(unittest.TestCase):
                 if config["source"] != "rchannel" or config["source_options"]["source_channel_id"] not in by_id:
                     continue
                 with self.subTest(channel=key):
-                    playlist = find_configured_channel(self.playlist, name=config["playlist_name"],
-                                                       expected_id=config["expected_tvg_id"],
-                                                       aliases=tuple(config.get("live_playlist_aliases", ())))
-                    source = RChannelSource(**config["source_options"], playlist_stream_url=playlist.url)
-                    programmes = source.fetch(channel_id=playlist.tvg_id, now=now, days=1)
+                    channel_id = config["expected_tvg_id"]
+                    fixture_row = by_id[config["source_options"]["source_channel_id"]]
+                    self.assertEqual(channel_id, f"rch_{fixture_row['id']}")
+                    self.assertEqual(config["source_options"]["source_title"], fixture_row["title"])
+                    live = [channel for channel in self.playlist if channel.tvg_id == channel_id]
+                    if live:
+                        playlist = find_configured_channel(self.playlist, name=config["playlist_name"],
+                                                           expected_id=channel_id,
+                                                           aliases=tuple(config.get("live_playlist_aliases", ())))
+                        stream_url = playlist.url
+                    else:
+                        # Historical mappings remain testable when stream health removes
+                        # their channel from the current confirmed-live playlist.
+                        stream_url = fixture_row["manifestUrl"]
+                    source = RChannelSource(**config["source_options"], playlist_stream_url=stream_url)
+                    programmes = source.fetch(channel_id=channel_id, now=now, days=1)
                     self.assertGreaterEqual(len(programmes), 3)
-                    self.assertEqual(by_id[config["source_options"]["source_channel_id"]]["programs"][0]["title"],
+                    self.assertEqual(fixture_row["programs"][0]["title"],
                                      programmes[0].title_ja)
                     with self.assertRaisesRegex(SourceError, "identity or stream changed"):
                         RChannelSource(**config["source_options"], playlist_stream_url="https://wrong.example/").fetch(
-                            channel_id=playlist.tvg_id, now=now, days=1)
+                            channel_id=channel_id, now=now, days=1)
 
     def test_bloomberg_tv_plus_uses_exact_english_feed(self):
         row = json.loads((ROOT / "tests/fixtures/rchannel_bloomberg_2026-11-02.json").read_text())

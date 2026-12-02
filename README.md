@@ -131,6 +131,8 @@ On 2026-11-30, the same six confirmed-live gaps were checked against Rakuten's o
 
 On 2026-12-01, the same six confirmed-live R Channel feeds were checked against Rakuten’s official dated grid for November 30–December 5. The exact IDs `rch_34`, `rch_74`, `rch_35`, `rch_86`, `rch_37`, and `rch_100` were absent on every checked date. Same-title records under IDs 138, 139, 134, 137, 130, and 133 respectively still use different manifest URLs, so their programmes cannot be assigned to the confirmed-live streams. The four enabled historical mappings remain available for exact-ID recovery; `rch_100` remains disabled and `rch_37` unmapped. The 48-hour live-playlist build validated 43 channels and 3,972 programmes. These six remain without current schedule coverage.
 
+On 2026-12-02, the confirmed-live playlist contains 48 channels; `rch_100` is no longer live, and its historical mapping remains intact. The five live gaps are `rch_34`, `rch_74`, `rch_35`, `rch_86`, and `rch_37`. Rakuten's official dated grid omitted all five exact IDs on December 1–6. Same-name records under IDs 138, 139, 134, 137, and 130 still use different manifest URLs. No schedule was assigned by name alone. The four enabled historical mappings remain available for exact-ID recovery, while `rch_37` remains unmapped. The 48-hour live build validated 43 channels and 3,978 programmes. See the [nightly review](reports/2026-12-02-live-expansion.md).
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.
