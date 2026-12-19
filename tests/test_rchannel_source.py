@@ -27,15 +27,23 @@ class RChannelTests(unittest.TestCase):
                 if config["source"] != "rchannel" or config["source_options"]["source_channel_id"] not in {row["id"] for row in self.rows}:
                     continue
                 with self.subTest(channel=key):
-                    playlist = find_configured_channel(self.playlist, name=config["playlist_name"],
-                                                       expected_id=config["expected_tvg_id"],
-                                                       aliases=tuple(config.get("live_playlist_aliases", ())))
-                    self.assertEqual(playlist.tvg_id, config["expected_tvg_id"])
-                    source = RChannelSource(**config["source_options"], playlist_stream_url=playlist.url)
-                    programmes = source.fetch(channel_id=playlist.tvg_id, now=now, days=1)
+                    channel_id = config["expected_tvg_id"]
+                    live = [channel for channel in self.playlist if channel.tvg_id == channel_id]
+                    if live:
+                        playlist = find_configured_channel(self.playlist, name=config["playlist_name"],
+                                                           expected_id=channel_id,
+                                                           aliases=tuple(config.get("live_playlist_aliases", ())))
+                        stream_url = playlist.url
+                    else:
+                        # Keep testing the historical source identity when stream
+                        # health omits this channel from today's live playlist.
+                        fixture_row = next(row for row in self.rows if row["id"] == config["source_options"]["source_channel_id"])
+                        stream_url = fixture_row["manifestUrl"]
+                    source = RChannelSource(**config["source_options"], playlist_stream_url=stream_url)
+                    programmes = source.fetch(channel_id=channel_id, now=now, days=1)
                     self.assertGreaterEqual(len(programmes), 3)
                     self.assertGreater(programmes[-1].stop, now)
-                    self.assertTrue(all(p.channel_id == playlist.tvg_id for p in programmes))
+                    self.assertTrue(all(p.channel_id == channel_id for p in programmes))
                     field = "title_en" if config["source_options"].get("source_language") == "en" else "title_ja"
                     self.assertTrue(all(getattr(p, field) for p in programmes))
                     self.assertTrue(all(a.stop <= b.start for a, b in zip(programmes, programmes[1:])))
@@ -143,6 +151,36 @@ class RChannelTests(unittest.TestCase):
             with self.assertRaisesRegex(SourceError, "identity or stream changed"):
                 RChannelSource(**config["source_options"], playlist_stream_url="https://wrong.example/").fetch(
                     channel_id=config["expected_tvg_id"], now=now, days=0)
+
+    def test_unpublished_top_barca_and_fuel_tv_keep_exact_guide_identities(self):
+        rows = json.loads((ROOT / "tests/fixtures/rchannel_unpublished_2026-12-19.json").read_text())
+        by_id = {row["id"]: row for row in rows}
+        self.assertEqual({64, 89}, set(by_id))
+        now = datetime(2026, 12, 19, 12, 0, tzinfo=JST)
+        with patch.object(RChannelSource, "_page", return_value=rows):
+            for key in ("rchannel_top_barca", "rchannel_fuel_tv"):
+                with self.subTest(channel=key):
+                    config = self.configs[key]
+                    channel_id = config["expected_tvg_id"]
+                    source_id = config["source_options"]["source_channel_id"]
+                    row = by_id[source_id]
+                    self.assertEqual(channel_id, f"rch_{source_id}")
+                    self.assertEqual(config["playlist_name"], row["title"])
+                    self.assertEqual(config["source_options"]["source_title"], row["title"])
+                    self.assertEqual("en", config["source_options"]["source_language"])
+                    source = RChannelSource(**config["source_options"], playlist_stream_url=row["manifestUrl"])
+                    programmes = source.fetch(channel_id=channel_id, now=now, days=0)
+                    self.assertGreaterEqual(len(programmes), 3)
+                    self.assertTrue(all(p.title_en for p in programmes))
+                    self.assertGreater(programmes[-1].stop, now)
+                    if source_id == 64:
+                        self.assertTrue(any(p.description_ja for p in programmes))
+                        self.assertTrue(all(not p.description_en for p in programmes))
+                    else:
+                        self.assertTrue(any(p.description_en for p in programmes))
+                    with self.assertRaisesRegex(SourceError, "identity or stream changed"):
+                        RChannelSource(**config["source_options"], playlist_stream_url="https://wrong.example/").fetch(
+                            channel_id=channel_id, now=now, days=0)
 
 
 if __name__ == "__main__":

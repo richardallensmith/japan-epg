@@ -23,13 +23,15 @@ class RChannelSource:
     _page_cache: dict[str, list[dict]] = {}
 
     def __init__(self, *, source_channel_id: int, source_title: str,
-                 playlist_stream_url: str, source_language: str = "ja", timeout: int = 30):
-        if source_language not in {"ja", "en"}:
-            raise ValueError(f"Unsupported R Channel source language: {source_language!r}")
+                 playlist_stream_url: str, source_language: str = "ja",
+                 description_language: str | None = None, timeout: int = 30):
+        if source_language not in {"ja", "en"} or description_language not in {None, "ja", "en"}:
+            raise ValueError("Unsupported R Channel source language")
         self.source_channel_id = source_channel_id
         self.source_title = source_title
         self.playlist_stream_url = playlist_stream_url
         self.source_language = source_language
+        self.description_language = description_language or source_language
         self.timeout = timeout
 
     def _page(self, day: str) -> list[dict]:
@@ -95,8 +97,8 @@ class RChannelSource:
                     channel_id=channel_id, start=start, stop=stop,
                     title_ja=title if self.source_language == "ja" else "",
                     title_en=title if self.source_language == "en" else "",
-                    description_ja=description if self.source_language == "ja" else "",
-                    description_en=description if self.source_language == "en" else "",
+                    description_ja=description if self.description_language == "ja" else "",
+                    description_en=description if self.description_language == "en" else "",
                     categories_ja=[genre] if genre else [],
                     source_id=str(row.get("id") or ""),
                     source_url=f"https://channel.rakuten.co.jp/schedule/{day}",

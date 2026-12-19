@@ -806,6 +806,33 @@
         "Jewelry GSTV (CS527)"
       ]
     },
+    "rchannel_top_barca": {
+      "enabled": true,
+      "playlist_name": "TOP BARÇA",
+      "expected_tvg_id": "rch_89",
+      "display_name_en": "TOP BARÇA",
+      "display_name_ja": "TOP BARÇA",
+      "source": "rchannel",
+      "source_options": {
+        "source_channel_id": 89,
+        "source_title": "TOP BARÇA",
+        "source_language": "en"
+      }
+    },
+    "rchannel_fuel_tv": {
+      "enabled": true,
+      "playlist_name": "FUEL TV",
+      "expected_tvg_id": "rch_64",
+      "display_name_en": "FUEL TV",
+      "display_name_ja": "FUEL TV",
+      "source": "rchannel",
+      "source_options": {
+        "source_channel_id": 64,
+        "source_title": "FUEL TV",
+        "source_language": "en",
+        "description_language": "ja"
+      }
+    },
     "rchannel_ntv_news": {
       "enabled": true,
       "playlist_name": "日テレNEWS",
