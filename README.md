@@ -163,6 +163,8 @@ On 2026-12-18, the confirmed-live playlist still contains 45 channels. Rakuten's
 
 On 2026-12-19, the confirmed-live playlist contains 43 channels. The sole live gap is `rch_114`: Rakuten's dated grid omits that exact ID on December 18–23, while same-title record 141 points to a different manifest URL. Its historical mapping remains enabled for recovery. After deferring that gap, two channels present only in the full upstream playlist, TOP BARÇA (`rch_89`) and FUEL TV (`rch_64`), were mapped using their exact official grid IDs and matching stream URLs. See the [nightly review](reports/2026-12-19-live-expansion.md).
 
+On 2026-12-20, the confirmed-live playlist still contains 43 channels. The sole live gap remains `rch_114`: Rakuten's dated grid omits the exact ID on December 19–24, and same-title record 141 has a different stream URL. Its existing mapping remains enabled for automatic recovery. The 48-hour live build validated 42 channels and 3,958 programmes. See the [nightly review](reports/2026-12-20-live-expansion.md).
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.
