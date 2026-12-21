@@ -53,7 +53,7 @@ class FastVSource:
             raise SourceError(f"Fast TV channel identity changed: {self.source_channel_id}")
         stream = matches[0].get("channel_url", "")
         stream = parse_qs(urlparse(stream).query).get("stream_url", [stream])[0]
-        if stream != self.playlist_stream_url:
+        if not self._same_stream(stream):
             raise SourceError(f"Fast TV stream changed: {self.source_channel_id}")
 
         payload = self._get(self.base + "getWebProgramList/" + self.source_channel_id)
@@ -96,3 +96,27 @@ class FastVSource:
                 # The player sometimes gives adjacent programmes a shared second.
                 current.stop = following.start
         return programmes
+
+    def _same_stream(self, guide_url: str) -> bool:
+        if guide_url == self.playlist_stream_url:
+            return True
+        guide = urlparse(guide_url)
+        playlist = urlparse(self.playlist_stream_url)
+        # Fast TV currently publishes this channel on two CDN hostnames. Keep
+        # the unique assembly path pinned and confirm both live manifests match.
+        if (self.source_channel_id != "samri" or guide.scheme != "https"
+                or playlist.scheme != "https"
+                or {guide.netloc, playlist.netloc} != {"live2.fastv.jp", "livetv.fastv.jp"}
+                or guide.path != playlist.path or guide.query != playlist.query
+                or guide.fragment or playlist.fragment):
+            return False
+        try:
+            def manifest(url: str) -> bytes:
+                request = Request(url, headers={"User-Agent": "Japan-EPG/1.0 (+XMLTV generator)"})
+                with urlopen(request, timeout=self.timeout) as response:
+                    return response.read()
+
+            source_manifest = manifest(guide_url)
+            return source_manifest.startswith(b"#EXTM3U\n") and source_manifest == manifest(self.playlist_stream_url)
+        except Exception as exc:
+            raise SourceError(f"Fast TV stream comparison failed: {self.source_channel_id}: {exc}") from exc

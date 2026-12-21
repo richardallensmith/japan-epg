@@ -165,6 +165,8 @@ On 2026-12-19, the confirmed-live playlist contains 43 channels. The sole live g
 
 On 2026-12-20, the confirmed-live playlist still contains 43 channels. The sole live gap remains `rch_114`: Rakuten's dated grid omits the exact ID on December 19–24, and same-title record 141 has a different stream URL. Its existing mapping remains enabled for automatic recovery. The 48-hour live build validated 42 channels and 3,958 programmes. See the [nightly review](reports/2026-12-20-live-expansion.md).
 
+On 2026-12-21, the confirmed-live playlist still contains 43 channels. Rakuten's dated grid omitted exact live ID `rch_114` on December 20–24; same-title ID 141 uses a different stream URL. Its existing mapping remains enabled for recovery. Fast TV's `samri` guide now lists a second CDN hostname for the same channel assembly path; the adapter confirms that both live HLS manifests match before accepting that specific alias. The 48-hour live build validated 42 channels and 3,920 programmes. See the [nightly review](reports/2026-12-21-live-expansion.md).
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.

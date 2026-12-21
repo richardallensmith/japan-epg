@@ -1,6 +1,7 @@
 """Fast TV guide rows stay tied to their exact live playlist stream."""
 import json
 import unittest
+from io import BytesIO
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -41,6 +42,19 @@ class FastVSourceTests(unittest.TestCase):
         with patch.object(self.source, "_get", return_value={"error": 0, "channels": [changed]}):
             with self.assertRaisesRegex(SourceError, "stream changed"):
                 self.source.fetch(channel_id="fastch_v2_busns", now=self.now, days=2)
+
+    def test_samri_cdn_alias_requires_same_path_and_manifest(self):
+        live = next(row for row in load_playlist(str(ROOT / "output/japan-live.m3u"))
+                    if row.tvg_id == "fastch_v2_samri")
+        source = FastVSource(source_channel_id="samri", source_channel_name="時代劇",
+                             playlist_stream_url=live.url)
+        guide_url = live.url.replace("livetv.fastv.jp", "live2.fastv.jp")
+        with patch("src.fetch.fastv.urlopen", side_effect=lambda *args, **kwargs: BytesIO(b"#EXTM3U\nvalid")):
+            self.assertTrue(source._same_stream(guide_url))
+            self.assertFalse(source._same_stream(guide_url.replace("696074B664B80F46A876", "other")))
+        with patch("src.fetch.fastv.urlopen", side_effect=[BytesIO(b"#EXTM3U\nfirst"),
+                                                            BytesIO(b"#EXTM3U\nsecond")]):
+            self.assertFalse(source._same_stream(guide_url))
 
     def test_public_ad_wrapper_resolves_to_exact_live_stream(self):
         wrapped = dict(self.channel, channel_url=(
