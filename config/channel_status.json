@@ -1,11 +1,11 @@
 {
   "version": 1,
   "playlist_url": "https://skinred78.github.io/jp-iptv-epg/jp-playlist.m3u",
-  "reconciled_at": "2026-12-21T10:26:03.183188+00:00",
+  "reconciled_at": "2026-12-22T10:29:00.068633+00:00",
   "identity_sha256": "049ba9e6fd1790ef032f391c138e8ef3edb73e3dd6882d0bae7f6af59421fa7c",
   "totals": {
-    "enabled": 101,
-    "pending": 66
+    "enabled": 100,
+    "pending": 67
   },
   "channels": [
     {
@@ -22,12 +22,12 @@
         "source_channel_id": 47,
         "source_title": "日テレNEWS"
       },
-      "validated_at": "2026-12-21T10:27:40.690525+00:00",
+      "validated_at": "2026-12-22T10:30:47.112138+00:00",
       "validation": {
         "programmes": 54,
         "current_or_future": 54,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -44,12 +44,12 @@
         "source_channel_id": 108,
         "source_title": "FNNプライムオンライン"
       },
-      "validated_at": "2026-12-21T10:27:40.690545+00:00",
+      "validated_at": "2026-12-22T10:30:47.112153+00:00",
       "validation": {
         "programmes": 54,
         "current_or_future": 54,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -66,12 +66,12 @@
         "source_channel_id": 115,
         "source_title": "MBSニュース"
       },
-      "validated_at": "2026-12-21T10:27:40.690550+00:00",
+      "validated_at": "2026-12-22T10:30:47.112157+00:00",
       "validation": {
         "programmes": 54,
         "current_or_future": 54,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -88,12 +88,12 @@
         "source_channel_id": 101,
         "source_title": "日テレNEWSセレクト グルメや生活情報、ニュース解説満載！"
       },
-      "validated_at": "2026-12-21T10:27:40.690553+00:00",
+      "validated_at": "2026-12-22T10:30:47.112160+00:00",
       "validation": {
         "programmes": 54,
         "current_or_future": 54,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -110,12 +110,12 @@
         "source_channel_id": 56,
         "source_title": "共同通信News"
       },
-      "validated_at": "2026-12-21T10:27:40.690556+00:00",
+      "validated_at": "2026-12-22T10:30:47.112163+00:00",
       "validation": {
         "programmes": 19,
         "current_or_future": 19,
-        "latest": "2026-12-24 02:00:00+09:00",
-        "earliest": "2026-12-21 17:00:00+09:00"
+        "latest": "2026-12-25 02:00:00+09:00",
+        "earliest": "2026-12-22 17:00:00+09:00"
       }
     },
     {
@@ -133,12 +133,12 @@
         "source_title": "NewsWorld",
         "source_language": "en"
       },
-      "validated_at": "2026-12-21T10:27:40.690560+00:00",
+      "validated_at": "2026-12-22T10:30:47.112166+00:00",
       "validation": {
         "programmes": 107,
-        "current_or_future": 107,
-        "latest": "2026-12-24 00:30:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "current_or_future": 106,
+        "latest": "2026-12-25 00:30:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -155,12 +155,12 @@
         "source_channel_id": 54,
         "source_title": "オリコンニュース"
       },
-      "validated_at": "2026-12-21T10:27:40.690563+00:00",
+      "validated_at": "2026-12-22T10:30:47.112169+00:00",
       "validation": {
         "programmes": 19,
         "current_or_future": 19,
-        "latest": "2026-12-24 02:00:00+09:00",
-        "earliest": "2026-12-21 17:00:00+09:00"
+        "latest": "2026-12-25 02:00:00+09:00",
+        "earliest": "2026-12-22 17:00:00+09:00"
       }
     },
     {
@@ -211,12 +211,12 @@
         "source_title": "[英語]ユーロニュース",
         "source_language": "en"
       },
-      "validated_at": "2026-12-21T10:27:40.690568+00:00",
+      "validated_at": "2026-12-22T10:30:47.112172+00:00",
       "validation": {
-        "programmes": 215,
-        "current_or_future": 215,
-        "latest": "2026-12-24 00:30:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "programmes": 205,
+        "current_or_future": 204,
+        "latest": "2026-12-25 00:30:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -234,12 +234,12 @@
         "source_title": "[英語]Reuters 60",
         "source_language": "en"
       },
-      "validated_at": "2026-12-21T10:27:40.690572+00:00",
+      "validated_at": "2026-12-22T10:30:47.112176+00:00",
       "validation": {
         "programmes": 30,
         "current_or_future": 30,
-        "latest": "2026-12-24 02:00:00+09:00",
-        "earliest": "2026-12-21 18:00:00+09:00"
+        "latest": "2026-12-25 02:00:00+09:00",
+        "earliest": "2026-12-22 18:00:00+09:00"
       }
     },
     {
@@ -279,12 +279,12 @@
         "source_channel_id": 97,
         "source_title": "日ﾃﾚﾌﾟﾛﾚｽ ｱｰｶｲ部"
       },
-      "validated_at": "2026-12-21T10:27:40.690575+00:00",
+      "validated_at": "2026-12-22T10:30:47.112178+00:00",
       "validation": {
-        "programmes": 28,
-        "current_or_future": 28,
-        "latest": "2026-12-24 01:08:01+09:00",
-        "earliest": "2026-12-21 17:24:28+09:00"
+        "programmes": 31,
+        "current_or_future": 31,
+        "latest": "2026-12-25 02:05:30+09:00",
+        "earliest": "2026-12-22 18:33:31+09:00"
       }
     },
     {
@@ -351,12 +351,12 @@
         "source_channel_id": 73,
         "source_title": "手塚プロダクションTV"
       },
-      "validated_at": "2026-12-21T10:27:40.690579+00:00",
+      "validated_at": "2026-12-22T10:30:47.112182+00:00",
       "validation": {
-        "programmes": 104,
-        "current_or_future": 104,
-        "latest": "2026-12-24 00:50:11+09:00",
-        "earliest": "2026-12-21 19:00:27+09:00"
+        "programmes": 102,
+        "current_or_future": 101,
+        "latest": "2026-12-25 00:30:13+09:00",
+        "earliest": "2026-12-22 19:00:40+09:00"
       }
     },
     {
@@ -394,12 +394,12 @@
         "source_channel_id": 104,
         "source_title": "that’s 70s"
       },
-      "validated_at": "2026-12-21T10:27:40.690583+00:00",
+      "validated_at": "2026-12-22T10:30:47.112184+00:00",
       "validation": {
-        "programmes": 32,
-        "current_or_future": 32,
-        "latest": "2026-12-24 02:00:00+09:00",
-        "earliest": "2026-12-21 18:00:00+09:00"
+        "programmes": 34,
+        "current_or_future": 34,
+        "latest": "2026-12-25 02:00:00+09:00",
+        "earliest": "2026-12-22 18:00:00+09:00"
       }
     },
     {
@@ -416,12 +416,12 @@
         "source_channel_id": 105,
         "source_title": "that’s 80s"
       },
-      "validated_at": "2026-12-21T10:27:40.690587+00:00",
+      "validated_at": "2026-12-22T10:30:47.112187+00:00",
       "validation": {
-        "programmes": 33,
-        "current_or_future": 33,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "programmes": 34,
+        "current_or_future": 34,
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 18:00:00+09:00"
       }
     },
     {
@@ -438,12 +438,12 @@
         "source_channel_id": 106,
         "source_title": "that’s 90s00s"
       },
-      "validated_at": "2026-12-21T10:27:40.690590+00:00",
+      "validated_at": "2026-12-22T10:30:47.112190+00:00",
       "validation": {
         "programmes": 32,
         "current_or_future": 32,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -460,12 +460,12 @@
         "source_channel_id": 107,
         "source_title": "that’s Rock"
       },
-      "validated_at": "2026-12-21T10:27:40.690594+00:00",
+      "validated_at": "2026-12-22T10:30:47.112192+00:00",
       "validation": {
-        "programmes": 34,
-        "current_or_future": 34,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 18:00:00+09:00"
+        "programmes": 32,
+        "current_or_future": 32,
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -507,19 +507,12 @@
       "phase": "fast",
       "present": true,
       "config_key": "rchannel_pureiba",
-      "status": "enabled",
-      "reason": "Exact playlist identity and current source listings validated.",
+      "status": "pending",
+      "reason": "R Channel 113 absent from every dated grid in 2026-12-21 through 2026-12-25; exact stream schedule awaits source restoration.",
       "source": "rchannel",
       "source_options": {
         "source_channel_id": 113,
         "source_title": "ぷれいば！ ～ゲーム専門チャンネル～"
-      },
-      "validated_at": "2026-12-21T10:27:40.690598+00:00",
-      "validation": {
-        "programmes": 36,
-        "current_or_future": 36,
-        "latest": "2026-12-24 00:54:03+09:00",
-        "earliest": "2026-12-21 19:00:39+09:00"
       }
     },
     {
@@ -546,7 +539,7 @@
       "present": true,
       "config_key": "rchannel_kyushu_okinawa",
       "status": "pending",
-      "reason": "R Channel 114 absent from every dated grid in 2026-12-20 through 2026-12-24; exact stream schedule awaits source restoration.",
+      "reason": "R Channel 114 absent from every dated grid in 2026-12-21 through 2026-12-25; exact stream schedule awaits source restoration.",
       "source": "rchannel",
       "source_options": {
         "source_channel_id": 114,
@@ -589,12 +582,12 @@
         "source_channel_id": 102,
         "source_title": "QVC"
       },
-      "validated_at": "2026-12-21T10:27:40.690602+00:00",
+      "validated_at": "2026-12-22T10:30:47.112196+00:00",
       "validation": {
         "programmes": 46,
         "current_or_future": 46,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -613,12 +606,12 @@
         "station_line": 1,
         "station_id": "161"
       },
-      "validated_at": "2026-12-21T10:27:40.690606+00:00",
+      "validated_at": "2026-12-22T10:30:47.112200+00:00",
       "validation": {
         "programmes": 54,
         "current_or_future": 54,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -636,12 +629,12 @@
         "source_channel_id": 112,
         "source_title": "GSTV（宝石専門ch）"
       },
-      "validated_at": "2026-12-21T10:27:40.690609+00:00",
+      "validated_at": "2026-12-22T10:30:47.112202+00:00",
       "validation": {
         "programmes": 28,
         "current_or_future": 28,
-        "latest": "2026-12-24 02:00:00+09:00",
-        "earliest": "2026-12-21 18:00:00+09:00"
+        "latest": "2026-12-25 02:00:00+09:00",
+        "earliest": "2026-12-22 18:00:00+09:00"
       }
     },
     {
@@ -656,12 +649,12 @@
       "evidence": "https://www.skyperfectv.co.jp/program/schedule/premium/channel%3A527/",
       "source": "skyperfectv",
       "source_options": {},
-      "validated_at": "2026-12-21T10:27:40.690612+00:00",
+      "validated_at": "2026-12-22T10:30:47.112205+00:00",
       "validation": {
         "programmes": 50,
         "current_or_future": 50,
-        "latest": "2026-12-24 02:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "latest": "2026-12-25 02:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -711,12 +704,12 @@
         "source_channel_id": "busns",
         "source_channel_name": "ビジネス"
       },
-      "validated_at": "2026-12-21T10:27:40.690616+00:00",
+      "validated_at": "2026-12-22T10:30:47.112208+00:00",
       "validation": {
-        "programmes": 101,
-        "current_or_future": 101,
-        "latest": "2026-12-24 00:47:47+09:00",
-        "earliest": "2026-12-21 19:21:50+09:00"
+        "programmes": 103,
+        "current_or_future": 103,
+        "latest": "2026-12-25 00:41:28+09:00",
+        "earliest": "2026-12-22 18:53:18+09:00"
       }
     },
     {
@@ -733,12 +726,12 @@
         "source_channel_id": "entns",
         "source_channel_name": "ｴﾝﾀﾒﾆｭｰｽ"
       },
-      "validated_at": "2026-12-21T10:27:40.690619+00:00",
+      "validated_at": "2026-12-22T10:30:47.112210+00:00",
       "validation": {
-        "programmes": 170,
-        "current_or_future": 170,
-        "latest": "2026-12-24 01:01:21+09:00",
-        "earliest": "2026-12-21 19:14:05+09:00"
+        "programmes": 169,
+        "current_or_future": 169,
+        "latest": "2026-12-25 01:01:21+09:00",
+        "earliest": "2026-12-22 19:09:14+09:00"
       }
     },
     {
@@ -755,12 +748,12 @@
         "source_channel_id": "bgolf",
         "source_channel_name": "ゴルフ"
       },
-      "validated_at": "2026-12-21T10:27:40.690622+00:00",
+      "validated_at": "2026-12-22T10:30:47.112213+00:00",
       "validation": {
-        "programmes": 148,
-        "current_or_future": 148,
-        "latest": "2026-12-24 00:37:24+09:00",
-        "earliest": "2026-12-21 19:24:59+09:00"
+        "programmes": 156,
+        "current_or_future": 156,
+        "latest": "2026-12-25 00:49:22+09:00",
+        "earliest": "2026-12-22 19:17:05+09:00"
       }
     },
     {
@@ -777,12 +770,12 @@
         "source_channel_id": "samri",
         "source_channel_name": "時代劇"
       },
-      "validated_at": "2026-12-21T10:27:40.690625+00:00",
+      "validated_at": "2026-12-22T10:30:47.112216+00:00",
       "validation": {
-        "programmes": 95,
-        "current_or_future": 95,
-        "latest": "2026-12-24 01:09:45+09:00",
-        "earliest": "2026-12-21 19:23:00+09:00"
+        "programmes": 93,
+        "current_or_future": 93,
+        "latest": "2026-12-25 01:08:12+09:00",
+        "earliest": "2026-12-22 19:22:48+09:00"
       }
     },
     {
@@ -799,12 +792,12 @@
         "source_channel_id": "comdy",
         "source_channel_name": "バラエティ"
       },
-      "validated_at": "2026-12-21T10:27:40.690628+00:00",
+      "validated_at": "2026-12-22T10:30:47.112219+00:00",
       "validation": {
         "programmes": 121,
         "current_or_future": 121,
-        "latest": "2026-12-24 00:30:45+09:00",
-        "earliest": "2026-12-21 19:22:56+09:00"
+        "latest": "2026-12-25 00:39:58+09:00",
+        "earliest": "2026-12-22 18:50:33+09:00"
       }
     },
     {
@@ -821,12 +814,12 @@
         "source_channel_id": "asdrm",
         "source_channel_name": "ｱｼﾞｱﾄﾞﾗﾏ"
       },
-      "validated_at": "2026-12-21T10:27:40.690630+00:00",
+      "validated_at": "2026-12-22T10:30:47.112221+00:00",
       "validation": {
-        "programmes": 28,
-        "current_or_future": 28,
-        "latest": "2026-12-22 05:58:49+09:00",
-        "earliest": "2026-12-21 19:12:31+09:00"
+        "programmes": 107,
+        "current_or_future": 107,
+        "latest": "2026-12-25 01:13:59+09:00",
+        "earliest": "2026-12-22 19:00:46+09:00"
       }
     },
     {
@@ -847,12 +840,12 @@
         "source_channel_id": "kids",
         "source_channel_name": "アニメ"
       },
-      "validated_at": "2026-12-21T10:27:40.690633+00:00",
+      "validated_at": "2026-12-22T10:30:47.112224+00:00",
       "validation": {
         "programmes": 130,
         "current_or_future": 130,
-        "latest": "2026-12-24 00:27:01+09:00",
-        "earliest": "2026-12-21 19:08:23+09:00"
+        "latest": "2026-12-25 00:35:10+09:00",
+        "earliest": "2026-12-22 19:05:06+09:00"
       }
     },
     {
@@ -873,12 +866,12 @@
         "source_channel_id": "pett1",
         "source_channel_name": "ペット"
       },
-      "validated_at": "2026-12-21T10:27:40.690636+00:00",
+      "validated_at": "2026-12-22T10:30:47.112227+00:00",
       "validation": {
-        "programmes": 283,
-        "current_or_future": 283,
-        "latest": "2026-12-24 00:26:27+09:00",
-        "earliest": "2026-12-21 19:20:50+09:00"
+        "programmes": 293,
+        "current_or_future": 293,
+        "latest": "2026-12-25 00:41:56+09:00",
+        "earliest": "2026-12-22 19:19:08+09:00"
       }
     },
     {
@@ -899,12 +892,12 @@
         "source_channel_id": "camng",
         "source_channel_name": "キャンプ"
       },
-      "validated_at": "2026-12-21T10:27:40.690639+00:00",
+      "validated_at": "2026-12-22T10:30:47.112229+00:00",
       "validation": {
-        "programmes": 124,
-        "current_or_future": 124,
-        "latest": "2026-12-24 00:33:57+09:00",
-        "earliest": "2026-12-21 19:17:39+09:00"
+        "programmes": 123,
+        "current_or_future": 123,
+        "latest": "2026-12-25 00:35:37+09:00",
+        "earliest": "2026-12-22 19:20:38+09:00"
       }
     },
     {
@@ -925,12 +918,12 @@
         "source_channel_id": "travl",
         "source_channel_name": "料理"
       },
-      "validated_at": "2026-12-21T10:27:40.690642+00:00",
+      "validated_at": "2026-12-22T10:30:47.112231+00:00",
       "validation": {
         "programmes": 136,
         "current_or_future": 136,
-        "latest": "2026-12-24 00:26:27+09:00",
-        "earliest": "2026-12-21 19:19:03+09:00"
+        "latest": "2026-12-25 00:38:28+09:00",
+        "earliest": "2026-12-22 19:21:31+09:00"
       }
     },
     {
@@ -951,12 +944,12 @@
         "source_channel_id": "recip",
         "source_channel_name": "旅行"
       },
-      "validated_at": "2026-12-21T10:27:40.690645+00:00",
+      "validated_at": "2026-12-22T10:30:47.112233+00:00",
       "validation": {
-        "programmes": 92,
-        "current_or_future": 91,
-        "latest": "2026-12-24 00:37:49+09:00",
-        "earliest": "2026-12-21 18:54:55+09:00"
+        "programmes": 102,
+        "current_or_future": 102,
+        "latest": "2026-12-25 00:33:09+09:00",
+        "earliest": "2026-12-22 19:22:59+09:00"
       }
     },
     {
@@ -977,12 +970,12 @@
         "source_channel_id": "news1",
         "source_channel_name": "九州"
       },
-      "validated_at": "2026-12-21T10:27:40.690648+00:00",
+      "validated_at": "2026-12-22T10:30:47.112236+00:00",
       "validation": {
-        "programmes": 144,
-        "current_or_future": 144,
-        "latest": "2026-12-24 00:57:41+09:00",
-        "earliest": "2026-12-21 19:22:21+09:00"
+        "programmes": 138,
+        "current_or_future": 138,
+        "latest": "2026-12-25 00:45:53+09:00",
+        "earliest": "2026-12-22 19:23:26+09:00"
       }
     },
     {
@@ -1003,12 +996,12 @@
         "source_channel_id": "jpthp",
         "source_channel_name": "落語"
       },
-      "validated_at": "2026-12-21T10:27:40.690651+00:00",
+      "validated_at": "2026-12-22T10:30:47.112238+00:00",
       "validation": {
-        "programmes": 155,
-        "current_or_future": 155,
-        "latest": "2026-12-24 01:43:56+09:00",
-        "earliest": "2026-12-21 19:15:25+09:00"
+        "programmes": 156,
+        "current_or_future": 156,
+        "latest": "2026-12-25 02:05:53+09:00",
+        "earliest": "2026-12-22 19:19:00+09:00"
       }
     },
     {
@@ -1029,12 +1022,12 @@
         "source_channel_id": "snyon",
         "source_channel_name": "ﾌｧｯｼｮﾝ"
       },
-      "validated_at": "2026-12-21T10:27:40.690654+00:00",
+      "validated_at": "2026-12-22T10:30:47.112241+00:00",
       "validation": {
         "programmes": 151,
-        "current_or_future": 151,
-        "latest": "2026-12-24 00:34:00+09:00",
-        "earliest": "2026-12-21 19:04:45+09:00"
+        "current_or_future": 150,
+        "latest": "2026-12-25 00:52:15+09:00",
+        "earliest": "2026-12-22 18:57:58+09:00"
       }
     },
     {
@@ -1055,12 +1048,12 @@
         "source_channel_id": "goshogi",
         "source_channel_name": "囲碁・将棋"
       },
-      "validated_at": "2026-12-21T10:27:40.690656+00:00",
+      "validated_at": "2026-12-22T10:30:47.112243+00:00",
       "validation": {
         "programmes": 57,
         "current_or_future": 57,
-        "latest": "2026-12-24 01:02:37+09:00",
-        "earliest": "2026-12-21 19:21:04+09:00"
+        "latest": "2026-12-25 00:40:37+09:00",
+        "earliest": "2026-12-22 19:21:04+09:00"
       }
     },
     {
@@ -1081,12 +1074,12 @@
         "source_channel_id": "hokkaido",
         "source_channel_name": "北海道"
       },
-      "validated_at": "2026-12-21T10:27:40.690659+00:00",
+      "validated_at": "2026-12-22T10:30:47.112245+00:00",
       "validation": {
-        "programmes": 154,
-        "current_or_future": 154,
-        "latest": "2026-12-24 00:40:47+09:00",
-        "earliest": "2026-12-21 19:07:36+09:00"
+        "programmes": 148,
+        "current_or_future": 148,
+        "latest": "2026-12-25 00:34:02+09:00",
+        "earliest": "2026-12-22 19:14:59+09:00"
       }
     },
     {
@@ -1107,12 +1100,12 @@
         "source_channel_id": "tokai",
         "source_channel_name": "東海"
       },
-      "validated_at": "2026-12-21T10:27:40.690662+00:00",
+      "validated_at": "2026-12-22T10:30:47.112248+00:00",
       "validation": {
-        "programmes": 107,
-        "current_or_future": 107,
-        "latest": "2026-12-24 00:48:27+09:00",
-        "earliest": "2026-12-21 19:10:22+09:00"
+        "programmes": 108,
+        "current_or_future": 108,
+        "latest": "2026-12-25 01:11:41+09:00",
+        "earliest": "2026-12-22 19:10:22+09:00"
       }
     },
     {
@@ -1133,12 +1126,12 @@
         "source_channel_id": "krdrm",
         "source_channel_name": "韓流"
       },
-      "validated_at": "2026-12-21T10:27:40.690665+00:00",
+      "validated_at": "2026-12-22T10:30:47.112250+00:00",
       "validation": {
-        "programmes": 47,
-        "current_or_future": 47,
-        "latest": "2026-12-24 00:33:22+09:00",
-        "earliest": "2026-12-21 19:22:20+09:00"
+        "programmes": 56,
+        "current_or_future": 56,
+        "latest": "2026-12-25 00:42:30+09:00",
+        "earliest": "2026-12-22 18:28:11+09:00"
       }
     },
     {
@@ -1155,12 +1148,12 @@
         "area": "130",
         "service": "g1"
       },
-      "validated_at": "2026-12-21T10:27:40.690668+00:00",
+      "validated_at": "2026-12-22T10:30:47.112253+00:00",
       "validation": {
-        "programmes": 147,
-        "current_or_future": 147,
-        "latest": "2026-12-24 01:03:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "programmes": 150,
+        "current_or_future": 149,
+        "latest": "2026-12-25 00:35:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
@@ -2020,12 +2013,12 @@
       "evidence": "https://weathernews.jp/wnl/timetable.html",
       "source": "weathernews",
       "source_options": {},
-      "validated_at": "2026-12-21T10:27:40.690676+00:00",
+      "validated_at": "2026-12-22T10:30:47.112260+00:00",
       "validation": {
         "programmes": 9,
         "current_or_future": 9,
-        "latest": "2026-12-22 20:00:00+09:00",
-        "earliest": "2026-12-21 17:00:00+09:00"
+        "latest": "2026-12-23 20:00:00+09:00",
+        "earliest": "2026-12-22 17:00:00+09:00"
       }
     },
     {
@@ -2079,12 +2072,12 @@
       "reason": "Exact playlist identity and current source listings validated.",
       "source": "nhk_world",
       "source_options": {},
-      "validated_at": "2026-12-21T10:27:40.690678+00:00",
+      "validated_at": "2026-12-22T10:30:47.112262+00:00",
       "validation": {
-        "programmes": 379,
-        "current_or_future": 379,
-        "latest": "2026-12-24 00:30:00+09:00",
-        "earliest": "2026-12-21 19:15:00+09:00"
+        "programmes": 373,
+        "current_or_future": 372,
+        "latest": "2026-12-25 00:30:00+09:00",
+        "earliest": "2026-12-22 19:15:00+09:00"
       }
     },
     {
@@ -3075,12 +3068,12 @@
         "station_line": 52,
         "station_id": "55"
       },
-      "validated_at": "2026-12-21T10:27:40.690688+00:00",
+      "validated_at": "2026-12-22T10:30:47.112270+00:00",
       "validation": {
-        "programmes": 58,
-        "current_or_future": 58,
-        "latest": "2026-12-24 01:00:00+09:00",
-        "earliest": "2026-12-21 19:00:00+09:00"
+        "programmes": 57,
+        "current_or_future": 57,
+        "latest": "2026-12-25 01:00:00+09:00",
+        "earliest": "2026-12-22 19:00:00+09:00"
       }
     },
     {
