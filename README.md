@@ -171,6 +171,8 @@ On 2026-12-22, the confirmed-live playlist still contains 43 channels. Rakuten's
 
 On 2026-12-23, the confirmed-live playlist still contains 43 channels. Rakuten's dated grid omitted exact live IDs `rch_113` and `rch_114` on December 22–26. Same-title IDs 143 and 141 still use different stream URLs, so both exact-ID mappings remain pending for current EPG while enabled for automatic recovery. The 48-hour live build validated 41 channels and 3,969 programmes. See the [nightly review](reports/2026-12-23-live-expansion.md).
 
+On 2026-12-24, the confirmed-live playlist still contains 43 channels. Rakuten's dated grid omitted exact live IDs `rch_113` and `rch_114` on December 23–27. Same-title IDs 143 and 141 continue to use different stream URLs, so both exact-ID mappings remain pending for current EPG while enabled for automatic recovery. The 48-hour live build validated 41 channels and 3,978 programmes. See the [nightly review](reports/2026-12-24-live-expansion.md).
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.
