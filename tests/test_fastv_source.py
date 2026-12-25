@@ -43,7 +43,7 @@ class FastVSourceTests(unittest.TestCase):
             with self.assertRaisesRegex(SourceError, "stream changed"):
                 self.source.fetch(channel_id="fastch_v2_busns", now=self.now, days=2)
 
-    def test_samri_cdn_alias_requires_same_path_and_manifest(self):
+    def test_fastv_cdn_alias_requires_same_path_and_manifest(self):
         live = next(row for row in load_playlist(str(ROOT / "output/japan-live.m3u"))
                     if row.tvg_id == "fastch_v2_samri")
         source = FastVSource(source_channel_id="samri", source_channel_name="時代劇",
@@ -55,6 +55,28 @@ class FastVSourceTests(unittest.TestCase):
         with patch("src.fetch.fastv.urlopen", side_effect=[BytesIO(b"#EXTM3U\nfirst"),
                                                             BytesIO(b"#EXTM3U\nsecond")]):
             self.assertFalse(source._same_stream(guide_url))
+
+        entns = next(row for row in load_playlist(str(ROOT / "output/japan-live.m3u"))
+                     if row.tvg_id == "fastch_v2_entns")
+        other = FastVSource(source_channel_id="entns", source_channel_name="ｴﾝﾀﾒﾆｭｰｽ",
+                            playlist_stream_url=entns.url)
+        with patch("src.fetch.fastv.urlopen", side_effect=lambda *args, **kwargs: BytesIO(b"#EXTM3U\nvalid")):
+            self.assertTrue(other._same_stream(entns.url.replace("livetv.fastv.jp", "live2.fastv.jp")))
+
+        krdrm = next(row for row in load_playlist(str(ROOT / "output/japan-live.m3u"))
+                     if row.tvg_id == "fastch_v2_krdrm")
+        typo = FastVSource(source_channel_id="krdrm", source_channel_name="韓流チャンネル",
+                           playlist_stream_url=krdrm.url)
+        guide_typo = krdrm.url.replace("livetv.fastv.jp", "liv2.fastv.jp")
+        requested = []
+        def capture(request, **kwargs):
+            requested.append(request.full_url)
+            return BytesIO(b"#EXTM3U\nvalid")
+        with patch("src.fetch.fastv.urlopen", side_effect=capture):
+            self.assertTrue(typo._same_stream(guide_typo))
+        self.assertEqual(krdrm.url.replace("livetv.fastv.jp", "live2.fastv.jp"), requested[0])
+        self.assertEqual(krdrm.url, requested[1])
+        self.assertFalse(typo._same_stream(guide_typo.replace("6960905473F5101B6A17", "other")))
 
     def test_public_ad_wrapper_resolves_to_exact_live_stream(self):
         wrapped = dict(self.channel, channel_url=(

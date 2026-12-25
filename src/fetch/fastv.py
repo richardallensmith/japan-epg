@@ -102,11 +102,12 @@ class FastVSource:
             return True
         guide = urlparse(guide_url)
         playlist = urlparse(self.playlist_stream_url)
-        # Fast TV currently publishes this channel on two CDN hostnames. Keep
-        # the unique assembly path pinned and confirm both live manifests match.
-        if (self.source_channel_id != "samri" or guide.scheme != "https"
-                or playlist.scheme != "https"
-                or {guide.netloc, playlist.netloc} != {"live2.fastv.jp", "livetv.fastv.jp"}
+        # The player uses alternate CDN hosts for the same assembly path.
+        # It also occasionally emits the unresolvable "liv2" typo; resolve
+        # that one through the documented live2 host before comparing bytes.
+        if (guide.scheme != "https" or playlist.scheme != "https"
+                or guide.netloc not in {"live2.fastv.jp", "liv2.fastv.jp"}
+                or playlist.netloc != "livetv.fastv.jp"
                 or guide.path != playlist.path or guide.query != playlist.query
                 or guide.fragment or playlist.fragment):
             return False
@@ -116,7 +117,9 @@ class FastVSource:
                 with urlopen(request, timeout=self.timeout) as response:
                     return response.read()
 
-            source_manifest = manifest(guide_url)
+            checked_guide_url = (guide_url.replace("https://liv2.fastv.jp/", "https://live2.fastv.jp/", 1)
+                                 if guide.netloc == "liv2.fastv.jp" else guide_url)
+            source_manifest = manifest(checked_guide_url)
             return source_manifest.startswith(b"#EXTM3U\n") and source_manifest == manifest(self.playlist_stream_url)
         except Exception as exc:
             raise SourceError(f"Fast TV stream comparison failed: {self.source_channel_id}: {exc}") from exc
