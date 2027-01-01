@@ -8,7 +8,7 @@ from unittest.mock import patch
 from urllib.parse import quote
 
 from src.fetch.base import SourceError
-from src.fetch.fastv import FastVSource
+from src.fetch.fastv import ChannelAbsentFromPlayer, FastVSource
 from src.playlist import find_configured_channel, load_playlist
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +41,16 @@ class FastVSourceTests(unittest.TestCase):
         changed = dict(self.channel, channel_url="https://example.invalid/other.m3u8")
         with patch.object(self.source, "_get", return_value={"error": 0, "channels": [changed]}):
             with self.assertRaisesRegex(SourceError, "stream changed"):
+                self.source.fetch(channel_id="fastch_v2_busns", now=self.now, days=2)
+
+    def test_absent_channel_is_pending_but_changed_identity_is_rejected(self):
+        with patch.object(self.source, "_get", return_value={"error": 0, "channels": []}):
+            with self.assertRaises(ChannelAbsentFromPlayer):
+                self.source.fetch(channel_id="fastch_v2_busns", now=self.now, days=2)
+        FastVSource._channels = None
+        changed = dict(self.channel, channel_name="Different channel")
+        with patch.object(self.source, "_get", return_value={"error": 0, "channels": [changed]}):
+            with self.assertRaisesRegex(SourceError, "identity changed"):
                 self.source.fetch(channel_id="fastch_v2_busns", now=self.now, days=2)
 
     def test_fastv_cdn_alias_requires_same_path_and_manifest(self):

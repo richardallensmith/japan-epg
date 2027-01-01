@@ -11,7 +11,7 @@ from .fetch.nhk_world import NHKWorldSource
 from .fetch.weathernews import WeathernewsSource
 from .fetch.skyperfectv import SkyPerfectVSource
 from .fetch.rchannel import ChannelAbsentFromGrid, RChannelSource
-from .fetch.fastv import FastVSource
+from .fetch.fastv import ChannelAbsentFromPlayer, FastVSource
 from .models import XmltvChannel
 from .inventory import reconcile, mark_validated, save as save_inventory
 from .normalize import deduplicate
@@ -84,7 +84,7 @@ def build(args: argparse.Namespace) -> dict:
             raise RuntimeError(f"Unsupported source {config['source']!r} for {key}") from exc
         try:
             channel_programmes = source.fetch(channel_id=playlist_channel.tvg_id, now=now, days=args.days)
-        except ChannelAbsentFromGrid as exc:
+        except (ChannelAbsentFromGrid, ChannelAbsentFromPlayer) as exc:
             unavailable_channels[expected_id] = str(exc)
             continue
         source_names.add(source.name)

@@ -8,6 +8,7 @@ from unittest.mock import patch
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
+from src.fetch.fastv import ChannelAbsentFromPlayer
 from src.fetch.rchannel import ChannelAbsentFromGrid
 from src.main import build
 from src.models import PlaylistChannel, Programme
@@ -15,6 +16,44 @@ from src.validate import ValidationError
 
 
 class BuildSafetyTests(unittest.TestCase):
+    def test_absent_fastv_player_channel_is_pending_without_disabling_mapping(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'config').mkdir()
+            (root / 'output').mkdir()
+            config = {'channels': {
+                'pet': {'enabled': True, 'playlist_name': 'Pet',
+                        'expected_tvg_id': 'fastch_v2_pett1', 'source': 'fastv',
+                        'source_options': {'source_channel_id': 'pett1', 'source_channel_name': 'ペット'},
+                        'display_name_en': 'Pet', 'display_name_ja': 'ペット'},
+                'available': {'enabled': True, 'playlist_name': 'Available',
+                              'expected_tvg_id': 'rch_47', 'source': 'rchannel',
+                              'source_options': {'source_channel_id': 47, 'source_title': 'Available'},
+                              'display_name_en': 'Available', 'display_name_ja': 'Available'},
+            }}
+            (root / 'config/channels.yaml').write_text(json.dumps(config))
+            playlist = [PlaylistChannel(name='Pet', tvg_id='fastch_v2_pett1', url='https://example.org/pet'),
+                        PlaylistChannel(name='Available', tvg_id='rch_47', url='https://example.org/news')]
+            now = datetime.now(ZoneInfo('Asia/Tokyo'))
+            entries = [Programme(channel_id='rch_47', start=now + timedelta(hours=index),
+                                 stop=now + timedelta(hours=index + 1), title_ja='', title_en=f'Show {index}')
+                       for index in range(3)]
+            missing = SimpleNamespace(fetch=lambda **_: (_ for _ in ()).throw(
+                ChannelAbsentFromPlayer('exact player ID absent')))
+            available = SimpleNamespace(name='R Channel', fetch=lambda **_: entries)
+            args = argparse.Namespace(channel=None, playlist='live.m3u', inventory_playlist=None,
+                                      days=2, description_chars=48, output='output/epg.xml')
+            with patch('src.main.ROOT', root), patch('src.main.load_playlist', return_value=playlist), \
+                 patch('src.main.FastVSource', return_value=missing), \
+                 patch('src.main.RChannelSource', return_value=available), \
+                 patch('src.main.TranslationEngine'):
+                result = build(args)
+            self.assertEqual({'fastch_v2_pett1': 'exact player ID absent'}, result['unavailable_channels'])
+            inventory = json.loads((root / 'config/channel_status.json').read_text())
+            pet = next(row for row in inventory['channels'] if row['tvg_id'] == 'fastch_v2_pett1')
+            self.assertEqual('pending', pet['status'])
+            self.assertTrue(config['channels']['pet']['enabled'])
+
     def test_absent_rchannel_grid_is_pending_and_recovers_automatically(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -13,6 +13,10 @@ from .base import SourceError
 JST = ZoneInfo("Asia/Tokyo")
 
 
+class ChannelAbsentFromPlayer(SourceError):
+    """The public player no longer lists this exact channel."""
+
+
 class FastVSource:
     name = "Fast TV public player guide"
     base = "https://fastv-v2.routez.cloud/api/v2/fastv2/api/"
@@ -49,6 +53,8 @@ class FastVSource:
                 raise SourceError("Fast TV returned no channel list")
             type(self)._channels = payload["channels"]
         matches = [row for row in self._channels if row.get("channel_id") == self.source_channel_id]
+        if not matches:
+            raise ChannelAbsentFromPlayer(f"Fast TV channel {self.source_channel_id} absent from public player list")
         if len(matches) != 1 or matches[0].get("channel_name") != self.source_channel_name:
             raise SourceError(f"Fast TV channel identity changed: {self.source_channel_id}")
         stream = matches[0].get("channel_url", "")
