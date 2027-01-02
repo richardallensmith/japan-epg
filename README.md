@@ -189,6 +189,8 @@ On 2026-12-31, the confirmed-live playlist still contains 43 channels. Rakuten's
 
 On 2027-01-01, the confirmed-live playlist contains 43 channels. Rakuten's dated grid still omits exact live IDs `rch_113` and `rch_114`, while similarly named IDs 143 and 141 use different stream URLs. Fast TV's public player list now omits exact live ID `fastch_v2_pett1`; the adapter marks an absent player identity pending for this build while retaining its enabled historical mapping for recovery. The 48-hour live build validated 40 channels and 3,663 programmes. See the [nightly review](reports/2027-01-01-live-expansion.md).
 
+On 2027-01-02, the confirmed-live playlist contains 42 channels. Rakuten's dated grid omits exact live IDs `rch_113` and `rch_114` on January 1–6; similarly named IDs 143 and 141 still use different stream URLs. Both exact-ID mappings remain enabled for recovery and pending for current EPG. The 48-hour live build validated 40 channels and 3,739 programmes. See the [nightly review](reports/2027-01-02-live-expansion.md).
+
 ## Generate and validate
 
 Python 3.11 or newer is required. There are no third-party runtime dependencies.
